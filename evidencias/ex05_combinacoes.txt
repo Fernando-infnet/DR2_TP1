@@ -1,0 +1,32 @@
+$ python3 exercicios/ex05_combinacoes.py
+=== Exercício 5 - Combinações (times) ===
+
+--- teams('ABCDE', k) ---
+k = 0: 1 time(s), fórmula C(5, 0) = 1
+    ['']
+k = 1: 5 time(s), fórmula C(5, 1) = 5
+    ['A', 'B', 'C', 'D', 'E']
+k = 2: 10 time(s), fórmula C(5, 2) = 10
+    ['AB', 'AC', 'AD', 'AE', 'BC', 'BD', 'BE', 'CD', 'CE', 'DE']
+k = 3: 10 time(s), fórmula C(5, 3) = 10
+    ['ABC', 'ABD', 'ABE', 'ACD', 'ACE', 'ADE', 'BCD', 'BCE', 'BDE', 'CDE']
+k = 4: 5 time(s), fórmula C(5, 4) = 5
+    ['ABCD', 'ABCE', 'ABDE', 'ACDE', 'BCDE']
+k = 5: 1 time(s), fórmula C(5, 5) = 1
+    ['ABCDE']
+k = 6: 0 time(s), fórmula C(5, 6) = 0
+    []
+
+--- com letras repetidas ---
+teams('AABBC', 2) = ['AB', 'AC', 'BC']
+
+--- crescimento com k = metade ---
+n = 6: 20 times
+n = 10: 252 times
+n = 14: 3432 times
+n = 18: 48620 times
+
+--- conclusão ---
+Não repete porque cada pessoa é decidida uma vez só (entra ou não entra),
+então nunca aparece AB e BA.
+São até O(2^n) chamadas e a saída cresce com C(n, k).

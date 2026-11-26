@@ -1,0 +1,36 @@
+$ python3 exercicios/ex02_fatoracao.py
+=== Exercício 2 - Fatoração recursiva ===
+
+--- casos especiais: 0, 1 e negativos ---
+factor(0) = [0]
+factor(1) = []
+factor(-1) = [-1]
+factor(-7) = [-1, 7]
+factor(-360) = [-1, 2, 2, 2, 3, 3, 5]
+
+--- números primos ---
+factor(2) = [2]
+factor(3) = [3]
+factor(97) = [97]
+factor(7919) = [7919]
+factor(999983) = [999983]
+
+--- números compostos ---
+factor(4) = [2, 2]
+factor(49) = [7, 7]
+factor(100) = [2, 2, 5, 5]
+factor(360) = [2, 2, 2, 3, 3, 5]
+factor(1024) = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+factor(999999) = [3, 3, 3, 7, 11, 13, 37]
+factor(600851475143) = [71, 839, 1471, 6857]
+
+--- começando a busca em outro divisor ---
+factor(35, 5) = [5, 7]
+
+--- conferindo: multiplicar os fatores volta no número? ---
+de -1000 até 1000: True
+
+--- conclusão ---
+Se não existe divisor até a raiz de x, o número é primo.
+O pior caso é quando x é primo: testa até a raiz, O(raiz de x).
+A recursão só acontece quando acha um fator, então a pilha é O(log x).

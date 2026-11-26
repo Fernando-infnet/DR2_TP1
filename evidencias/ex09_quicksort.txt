@@ -1,0 +1,39 @@
+$ python3 exercicios/ex09_quicksort.py
+=== Exercício 9 - QuickSort ===
+
+--- partições de [7, 2, 9, 4, 1, 8, 3, 6] ---
+pivô 6: esquerda [2, 4, 1, 3]  direita [8, 7, 9]
+pivô 3: esquerda [2, 1]  direita [4]
+pivô 1: esquerda []  direita [2]
+pivô 9: esquerda [8, 7]  direita []
+pivô 7: esquerda []  direita [8]
+ordenado: [1, 2, 3, 4, 6, 7, 8, 9]
+
+--- ordenado, invertido e aleatório ---
+ordenado   antes:  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+           depois: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+invertido  antes:  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+           depois: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+aleatorio  antes:  [7, 3, 2, 8, 5, 6, 9, 4, 0, 1]
+           depois: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+repetidos  antes:  [1, 0, 4, 3, 3, 2, 1, 8, 1, 9]
+           depois: [0, 1, 1, 1, 2, 3, 3, 4, 8, 9]
+
+--- problema com lista grande já ordenada ---
+quicksort de 2000 números ordenados deu RecursionError
+
+--- tempo ---
+ordenado   n = 1000: 20.6 ms
+ordenado   n = 2000: 87.7 ms
+ordenado   n = 4000: 362.7 ms
+invertido  n = 1000: 15.4 ms
+invertido  n = 2000: 63.8 ms
+invertido  n = 4000: 256.1 ms
+aleatorio  n = 1000: 0.5 ms
+aleatorio  n = 2000: 1.0 ms
+aleatorio  n = 4000: 2.4 ms
+
+--- conclusão ---
+Com a lista ordenada ou invertida o pivô é sempre o maior ou o menor, um lado fica
+vazio e a recursão vai até a profundidade n: O(n²), uns 4x mais lento quando n dobra.
+Com dados aleatórios as partições ficam mais equilibradas: O(n log n).

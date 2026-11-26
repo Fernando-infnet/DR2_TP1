@@ -1,0 +1,38 @@
+$ python3 exercicios/ex10_quicksort_instrumentado.py
+=== Exercício 10 - QuickSort instrumentado ===
+
+--- conferindo com uma lista pequena: [1, 2, 3, 4] ---
+comparações = 6 (na mão: 3 + 2 + 1 = 6)
+trocas = 9 (na mão: 4 + 3 + 2 = 9)   cópias = 27
+
+--- resultados ---
+tipo           n  comparações    trocas    cópias
+ordenado     500       124750    125249    375747
+ordenado    1000       499500    500499   1501497
+ordenado    2000      1999000   2000999   6002997
+
+invertido    500       124750     62749    188247
+invertido   1000       499500    250499    751497
+invertido   2000      1999000   1000999   3002997
+
+aleatorio    500         4575      2556      7668
+aleatorio   1000        11515      6264     18792
+aleatorio   2000        24389     12544     37632
+
+repetidos    500        14287     14053     42159
+repetidos   1000        54470     52544    157632
+repetidos   2000       206826    203585    610755
+
+--- comparando os cenários: de n = 1000 para n = 2000 ---
+ordenado   as comparações ficaram 4.00 vezes maiores
+invertido  as comparações ficaram 4.00 vezes maiores
+aleatorio  as comparações ficaram 2.12 vezes maiores
+repetidos  as comparações ficaram 3.80 vezes maiores
+com n = 2000 o ordenado fez 82 vezes mais comparações que o aleatório
+
+salvo em resultados/ex10_quicksort.csv
+
+--- conclusão ---
+Ordenado e invertido fazem n(n-1)/2 comparações, que quadruplicam quando n dobra: O(n²).
+No aleatório pouco mais que dobra: O(n log n). Muitos repetidos também pioram.
+Na lista ordenada ele ainda troca cada elemento com ele mesmo, cópia à toa.

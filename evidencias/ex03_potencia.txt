@@ -1,0 +1,33 @@
+$ python3 exercicios/ex03_potencia.py
+=== Exercício 3 - Potenciação recursiva ===
+
+--- positivos, negativos e zero ---
+power(2, 10) = 1024   (certo: 1024)
+power(3, 5) = 243   (certo: 243)
+power(2, 0) = 1   (certo: 1)
+power(7, 1) = 7   (certo: 7)
+power(2, -3) = 0.125   (certo: 0.125)
+power(5, -1) = 0.2   (certo: 0.2)
+power(-2, 3) = -8   (certo: -8)
+power(-2, 4) = 16   (certo: 16)
+power(-2, -3) = -0.125   (certo: -0.125)
+power(0, 5) = 0   (certo: 0)
+power(0, 0) = 1   (certo: 1)
+power(10, -2) = 0.01   (certo: 0.01)
+power(0, -2) deu ZeroDivisionError, porque seria dividir por zero
+
+--- quantidade de chamadas ---
+     y   linear  pela metade
+     8        8            4
+    16       16            5
+    64       64            7
+   256      256            9
+   900      900           10
+
+power(2, 1000000) precisou de 20 chamadas
+power_linear(2, 1000000) deu RecursionError
+
+--- conclusão ---
+Os casos base são y = 0 e y = 1.
+Dividindo o expoente por 2 a complexidade é O(log y); na versão linear é O(y).
+Se eu chamasse power(x, y // 2) duas vezes voltaria a ser O(y), por repetir contas.

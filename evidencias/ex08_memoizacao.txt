@@ -1,0 +1,21 @@
+$ python3 exercicios/ex08_memoizacao.py
+=== Exercício 8 - Programação dinâmica ===
+
+--- as duas versões dão a mesma resposta? ---
+knapsack(20, [11, 8, 7, 6, 5]): True
+knapsack(10, [1, 2, 3, 4, 5, 6]): True
+
+--- chamadas e tempo (mesmos casos do exercício 7) ---
+  n  sem memo  com memo  vezes menos    tempo sem    tempo com
+  4        31        29           1x      0.01 ms      0.01 ms
+  8       511       185           3x      0.08 ms      0.04 ms
+ 12      8191       597          14x      1.32 ms      0.12 ms
+ 16    131071      1393          94x     21.59 ms      0.28 ms
+ 20   2097151      2701         776x    340.32 ms      0.59 ms
+
+--- quando não ajuda: pesos 1, 2, 4, 8... (nenhuma soma se repete) ---
+sem memo: 32767 chamadas   com memo: 32767 chamadas
+
+--- conclusão ---
+Guardando cada (target, index) as chamadas caem de O(2^n) para O(n * alvo).
+Gasta mais memória, e listar todas as soluções continua custando conforme a quantidade.

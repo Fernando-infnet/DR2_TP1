@@ -1,0 +1,25 @@
+$ python3 exercicios/ex04_diretorios.py
+=== Exercício 4 - Navegação recursiva em diretórios ===
+
+--- pasta: dados/arvore_exemplo ---
+arvore_exemplo/  (nível 0)
+    LEIAME.txt  (nível 1)
+    codigo/  (nível 1)
+        app.py  (nível 2)
+        util/  (nível 2)
+            matematica/  (nível 3)
+                soma.py  (nível 4)
+            texto.py  (nível 3)
+    documentos/  (nível 1)
+        rascunhos/  (nível 2)
+            ideia_v1.txt  (nível 3)
+            ideia_v2.txt  (nível 3)
+        relatorio.md  (nível 2)
+    imagens/  (nível 1)
+        logo.svg  (nível 2)
+    notas.txt  (nível 1)
+    vazia/  (nível 1)
+
+--- conclusão ---
+Não usei os.walk: o os.listdir lê uma pasta só e a própria função entra nas subpastas.
+Cada arquivo ou pasta é visitado uma vez, O(N), e a pilha cresce com a profundidade.

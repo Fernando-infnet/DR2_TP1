@@ -1,0 +1,32 @@
+$ python3 exercicios/ex01_multiplicacao.py
+=== Exercício 1 - Multiplicação recursiva por soma ===
+
+--- mult(3, 4) mostrando chamadas e retornos ---
+chamada: mult(3, 4)
+  chamada: mult(3, 3)
+    chamada: mult(3, 2)
+      chamada: mult(3, 1)
+        chamada: mult(3, 0)
+        caso base, retorna 0
+      retorno: 3 + 0 = 3
+    retorno: 3 + 3 = 6
+  retorno: 3 + 6 = 9
+retorno: 3 + 9 = 12
+resultado: 12
+
+--- testes ---
+mult(7, 6) = 42   (certo: 42)
+mult(1, 9) = 9   (certo: 9)
+mult(25, 40) = 1000   (certo: 1000)
+mult(12, 0) = 0   (certo: 0)
+mult(0, 5) = 0   (certo: 0)
+mult(-3, 4) = -12   (certo: -12)
+mult(3, -4) = -12   (certo: -12)
+
+--- com y muito grande ---
+mult(2, 5000) deu RecursionError: passou do limite de chamadas do Python
+
+--- conclusão ---
+A soma acontece no retorno. Primeiro as chamadas vão empilhando até o y chegar em 0
+e só depois, na volta, cada chamada soma o x.
+São y + 1 chamadas, então o tempo e a memória da pilha são O(y).

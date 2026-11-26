@@ -1,0 +1,17 @@
+# só os exercícios vão para o repositório: ignora tudo e libera o que é exercício
+/*
+!/.gitignore
+!/exercicios/
+!/dados/
+!/resultados/
+!/evidencias/
+!/screenshots/
+!/analise_complexidade.md
+!/conclusoes_quicksort_quickselect.md
+
+# arquivos gerados que não são exercício
+__pycache__/
+*.pyc
+evidencias/testes_unitarios.txt
+screenshots/testes_*.png
+screenshots/manifesto.json

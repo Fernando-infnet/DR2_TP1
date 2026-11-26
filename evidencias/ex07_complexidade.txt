@@ -1,0 +1,31 @@
+$ python3 exercicios/ex07_complexidade.py
+=== Exercício 7 - Análise de complexidade ===
+
+--- chamadas repetidas em knapsack(10, [1, 2, 3, 4, 5]) ---
+total: 61   diferentes: 40   repetidas: 21
+   knapsack(1, index=5) foi chamada 3 vezes
+   knapsack(2, index=5) foi chamada 3 vezes
+   knapsack(3, index=4) foi chamada 2 vezes
+   knapsack(3, index=5) foi chamada 3 vezes
+   knapsack(4, index=4) foi chamada 2 vezes
+   knapsack(4, index=5) foi chamada 3 vezes
+   knapsack(5, index=4) foi chamada 2 vezes
+   knapsack(5, index=5) foi chamada 3 vezes
+   knapsack(6, index=4) foi chamada 2 vezes
+   knapsack(6, index=5) foi chamada 2 vezes
+   knapsack(7, index=3) foi chamada 2 vezes
+   knapsack(7, index=4) foi chamada 2 vezes
+   knapsack(7, index=5) foi chamada 2 vezes
+Ex.: (7, index=3) aparece 2 vezes: pegando o 3, ou pegando o 1 e o 2.
+
+--- crescimento (pesos 2, 4, ..., 2n) ---
+  n  alvo  chamadas  diferentes  repetidas      %
+  4    21        31          25          6  19.4%
+  8    73       511         129        382  74.8%
+ 12   157      8191         377       7814  95.4%
+ 16   273    131071         833     130238  99.4%
+ 20   421   2097151        1561    2095590  99.9%
+
+--- conclusão ---
+A cada 4 itens a mais as chamadas ficam umas 16 vezes maiores: O(2^n).
+Quase tudo é repetido, então vale a pena guardar os resultados (exercício 8).
