@@ -8,6 +8,8 @@
 !/screenshots/
 !/analise_complexidade.md
 !/conclusoes_quicksort_quickselect.md
+!/README.md
+!/video_print.png
 
 # arquivos gerados que não são exercício
 __pycache__/
