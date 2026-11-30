@@ -61,7 +61,7 @@ if __name__ == "__main__":
         quicksort(gerar_lista("ordenado", 2000))
     except RecursionError:
         print("quicksort de 2000 números ordenados deu RecursionError")
-    sys.setrecursionlimit(10000)    # aumento o limite para conseguir medir
+    sys.setrecursionlimit(10000)   
 
     print("\n--- tempo ---")
     for tipo in ["ordenado", "invertido", "aleatorio"]:

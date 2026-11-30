@@ -1,6 +1,6 @@
 # Exercício 3 - potência recursiva com expoente negativo
 
-chamadas = 0    # uso para comparar a quantidade de chamadas
+chamadas = 0   
 
 
 def power(x, y):
@@ -24,7 +24,6 @@ def power(x, y):
     return metade * metade * x
 
 
-# versão mais simples, só para comparar
 def power_linear(x, y):
     global chamadas
     chamadas += 1
